@@ -4,6 +4,7 @@ import org.springframework.stereotype.Service;
 import ru.netology.netology_java_spring.exception.InvalidCredentials;
 import ru.netology.netology_java_spring.exception.UnauthorizedUser;
 import ru.netology.netology_java_spring.model.Authorities;
+import ru.netology.netology_java_spring.model.User;
 import ru.netology.netology_java_spring.repository.UserRepository;
 
 import java.util.List;
@@ -17,22 +18,23 @@ public class AuthorizationService {
         this.userRepository = userRepository;
     }
 
-    public List<Authorities> getAuthorities(String user, String password) {
-        if (isEmpty(user) || isEmpty(password)) {
+    public List<Authorities> getAuthorities(User user) {
+        if (user == null || isEmpty(user.getUser()) || isEmpty(user.getPassword())) {
             throw new InvalidCredentials("User name or password is empty");
         }
 
-        List<Authorities> userAuthorities = userRepository.getUserAuthorities(user, password);
+        List<Authorities> userAuthorities =
+                userRepository.getUserAuthorities(user.getUser(), user.getPassword());
 
         if (isEmpty(userAuthorities)) {
-            throw new UnauthorizedUser("Unknown user " + user);
+            throw new UnauthorizedUser("Unknown user " + user.getUser());
         }
 
         return userAuthorities;
     }
 
     private boolean isEmpty(String str) {
-        return str == null || str.isEmpty();
+        return str == null || str.isBlank();
     }
 
     private boolean isEmpty(List<?> list) {
