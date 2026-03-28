@@ -1,0 +1,20 @@
+groups:
+  - name: spring-app-alerts
+    rules:
+      - alert: HighJvmHeapUsage
+        expr: (jvm_memory_used_bytes{area="heap"} / jvm_memory_max_bytes{area="heap"}) > 0.70
+        for: 15s
+        labels:
+          severity: warning
+        annotations:
+          summary: "High JVM heap usage"
+          description: "JVM heap usage is above 70% for more than 15 seconds"
+
+      - alert: HighCustomEndpointActivity
+        expr: increase(custom_endpoint_calls_total[1m]) > 5
+        for: 10s
+        labels:
+          severity: info
+        annotations:
+          summary: "Custom endpoint activity is high"
+          description: "custom endpoint called more than 5 times in the last minute"
