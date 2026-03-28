@@ -1,0 +1,12 @@
+filebeat.inputs:
+  - type: filestream
+    id: spring-logs
+    enabled: true
+    paths:
+      - /logs/app.log
+      - /logs/app.*.log
+
+output.logstash:
+  hosts: ["logstash:5044"]
+
+logging.level: info
