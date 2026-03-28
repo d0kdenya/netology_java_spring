@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  backend:
+    build: .
+    container_name: money-transfer-backend
+    ports:
+      - "5500:5500"
+    volumes:
+      - ./logs:/app/logs
+
+  frontend:
+    image: serp-ya/card-transfer:latest
+    container_name: money-transfer-frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
